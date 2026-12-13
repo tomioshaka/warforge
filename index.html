@@ -154,12 +154,7 @@ function parseMatchReport(raw){
  for(const [key,label] of Object.entries(labels)){
   const found=new Set();const re=new RegExp('(?:^|\\s)('+label+')\\s*[:=–—-]?\\s*(\\d[\\d, ]{0,8})(?=\\s*$|\\s+(?:kills|deaths|score|revives|captures)\\b)','ig');
   for(const line of text.split('\n')){for(const match of line.matchAll(re)){const n=Number(match[2].replace(/[ ,]/g,''));if(Number.isInteger(n)&&n>=0&&n<=(key==='score'?999999:999))found.add(n)}
-   const before=new RegExp('^\\s*(\\d[\\d, ]{0,8})\\s*[:=–—-]?\\s*('+label+')\\s*{if(location.hash!=='#intel=breda-5-0')return;const i=intelligence();if(i.imports.includes('breda-5-0')){go(9);return}const prompt=E('div',null,'intel-import');const yes=btn('SAVE BREDA 5–0',()=>{if(!i.imports.includes('breda-5-0')){i.imports.push('breda-5-0');i.favorites.breda=true;i.feedback.unshift({gun:'breda',rating:'great',map:null,mode:null,style:null,kills:5,deaths:0,date:new Date().toISOString()});i.feedback=i.feedback.slice(0,100);state.arsenal.breda.owned=true;persist();arsenal();generate(false)}prompt.remove();window.history.replaceState(null,'',location.pathname+location.search);go(9)});yes.id='intel-import-confirm';prompt.append(E('h2','Save your Breda result?'),E('p','Breda M1935 PG · 5 kills · 0 deaths. Mark as owned and favorite on this device.'),yes,btn('Not now',()=>{prompt.remove();window.history.replaceState(null,'',location.pathname+location.search)}));root.append(prompt)}
-
-render(0);offerImportedIntel();
-})();
-</script><script>(()=>{const splash=document.getElementById('boot-splash');if(!splash)return;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;let ended=false;function reveal(){if(ended)return;ended=true;document.body.classList.remove('booting');document.body.classList.add('boot-ready');const easy=document.getElementById('easy');if(easy)easy.inert=false;setTimeout(()=>splash.remove(),reduced?20:350)}const easy=document.getElementById('easy');if(easy)easy.inert=true;setTimeout(reveal,reduced?140:700);setTimeout(reveal,1500)})();</script></body></html>
-,'i').exec(line);if(before){const n=Number(before[1].replace(/[ ,]/g,''));if(Number.isInteger(n)&&n>=0&&n<=(key==='score'?999999:999))found.add(n)}}
+   const before=new RegExp('^\\s*(\\d[\\d, ]{0,8})\\s*[:=–—-]?\\s*('+label+')\\s*$','i').exec(line);if(before){const n=Number(before[1].replace(/[ ,]/g,''));if(Number.isInteger(n)&&n>=0&&n<=(key==='score'?999999:999))found.add(n)}}
   if(found.size===1)result[key]=[...found][0]
  }
  const norm=text.toLowerCase().replace(/\s+/g,' ');const maps=Object.keys(MAPS).filter(v=>norm.includes(v.toLowerCase())).sort((a,b)=>b.length-a.length);if(maps.length&&maps.every(v=>maps[0].includes(v)))result.map=maps[0];
